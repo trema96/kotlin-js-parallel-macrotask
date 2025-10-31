@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+
+<script type="module">
+    import { doManyHashesSequence, doManyHashesParallel } from './build/dist/js/productionLibrary/MinimalKotlinJs.mjs';
+
+    for (let i = 0; i < 20; i++) {
+        const newP = document.createElement("p");
+        newP.id = `progressP${i}`;
+        newP.textContent = `Waiting ${i}`;
+        document.getElementById("progressP").appendChild(newP);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('s').addEventListener('click', () => doManyHashesSequence((progress) => {
+            document.getElementById("progressS").innerText = "Progress: " + progress
+        }));
+        document.getElementById('p').addEventListener('click', () => doManyHashesParallel((id, progress) => {
+            document.getElementById(`progressP${id}`).innerText = `Progress ${id}: ` + progress
+        }));
+    });
+</script>
+<p id="progressS">Waiting</p>
+<button id="s" type="button">
+    Many hashes single
+</button>
+<div id="progressP"></div>
+<button id="p" type="button">
+    Many hashes parallel
+</button>
+</body>
+</html>
